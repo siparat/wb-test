@@ -1,12 +1,19 @@
 import { Controller, Get } from '@nestjs/common';
-import { AppService } from './app.service';
+import { HealthCheck, HealthCheckResult, HealthCheckService, HealthIndicatorResult } from '@nestjs/terminus';
+import { DatabaseHealthIndicator } from './database/database.health';
 
 @Controller()
 export class AppController {
-	constructor(private readonly appService: AppService) {}
+	constructor(
+		private readonly healthService: HealthCheckService,
+		private readonly databaseHealthIndicator: DatabaseHealthIndicator
+	) {}
 
-	@Get()
-	getHello(): string {
-		return this.appService.getHello();
+	@Get('health')
+	@HealthCheck()
+	health(): Promise<HealthCheckResult> {
+		return this.healthService.check([
+			(): Promise<HealthIndicatorResult> => this.databaseHealthIndicator.isHealthy('database')
+		]);
 	}
 }

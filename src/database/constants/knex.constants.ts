@@ -1,0 +1,2 @@
+export const KNEX_PROVIDER = 'KNEX_PROVIDER';
+export const KNEX_OPTIONS = 'KNEX_OPTIONS';
