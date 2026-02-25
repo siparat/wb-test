@@ -1,5 +1,5 @@
 import { ConfigModule, ConfigService } from '@nestjs/config';
-import { IDatabaseModuleAsyncOptions } from '../interfaces/knex.interface';
+import { IDatabaseModuleAsyncOptions } from '../database/interfaces/knex.interface';
 
 export const getDatabaseConfig = (): IDatabaseModuleAsyncOptions => ({
 	imports: [ConfigModule],
