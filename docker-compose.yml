@@ -16,5 +16,19 @@ services:
       timeout: 5s
       retries: 5
 
+  app:
+    build:
+      dockerfile: Dockerfile
+      context: .
+    container_name: app
+    depends_on:
+      database:
+        condition: service_healthy
+    volumes:
+      - .env:/opt/app/.env
+    ports:
+      - "3000:3000"
+    restart: always
+
 volumes:
   postgres_data:

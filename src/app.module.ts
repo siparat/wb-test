@@ -7,10 +7,12 @@ import { DatabaseModule } from './database/database.module';
 import { TariffModule } from './tariff/tariff.module';
 import { ScheduleModule } from '@nestjs/schedule';
 import { EventEmitterModule } from '@nestjs/event-emitter';
+import { GoogleSheetsModule } from './integrations/google-sheets/google-sheets.module';
 
 @Module({
 	imports: [
 		TariffModule,
+		GoogleSheetsModule,
 		ScheduleModule.forRoot(),
 		EventEmitterModule.forRoot(),
 		TerminusModule.forRoot(),

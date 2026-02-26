@@ -1,14 +1,15 @@
-import { Controller, Get } from '@nestjs/common';
+import { Controller, Post } from '@nestjs/common';
 import { Cron, CronExpression } from '@nestjs/schedule';
 import { TariffService } from './tariff.service';
 
-@Controller()
+@Controller('tariff')
 export class TariffCron {
 	constructor(private tariffService: TariffService) {}
 
-	@Get()
+	@Post('update')
 	@Cron(CronExpression.EVERY_HOUR)
 	async updateActualTariffs(): Promise<any> {
-		this.tariffService.updateActualTariffs();
+		await this.tariffService.updateActualTariffs();
+		return { success: true };
 	}
 }

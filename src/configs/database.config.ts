@@ -12,6 +12,9 @@ export const getDatabaseConfig = (): IDatabaseModuleAsyncOptions => ({
 			user: config.getOrThrow<string>('DB_USER'),
 			password: config.getOrThrow<string>('DB_PASSWORD'),
 			database: config.getOrThrow<string>('DB_NAME')
+		},
+		migrations: {
+			directory: './src/database/migrations'
 		}
 	})
 });
