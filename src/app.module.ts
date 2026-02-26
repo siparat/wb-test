@@ -2,13 +2,21 @@ import { Module } from '@nestjs/common';
 import { ConfigModule } from '@nestjs/config';
 import { TerminusModule } from '@nestjs/terminus';
 import { AppController } from './app.controller';
-import { AppService } from './app.service';
-import { getDatabaseConfig } from './database/configs/database.config';
+import { getDatabaseConfig } from './configs/database.config';
 import { DatabaseModule } from './database/database.module';
+import { TariffModule } from './tariff/tariff.module';
+import { ScheduleModule } from '@nestjs/schedule';
+import { EventEmitterModule } from '@nestjs/event-emitter';
 
 @Module({
-	imports: [TerminusModule.forRoot(), ConfigModule.forRoot(), DatabaseModule.forRootAsync(getDatabaseConfig())],
-	controllers: [AppController],
-	providers: [AppService]
+	imports: [
+		TariffModule,
+		ScheduleModule.forRoot(),
+		EventEmitterModule.forRoot(),
+		TerminusModule.forRoot(),
+		ConfigModule.forRoot({ isGlobal: true }),
+		DatabaseModule.forRootAsync(getDatabaseConfig())
+	],
+	controllers: [AppController]
 })
 export class AppModule {}

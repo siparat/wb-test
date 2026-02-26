@@ -4,16 +4,16 @@ export namespace Warehouse {
 	export interface Type {
 		id: string;
 		tariffId: string;
-		boxDeliveryBase?: number;
-		boxDeliveryCoefExpr?: number;
-		naboxDeliveryLiterme?: number;
-		boxDeliveryMarketplaceBase?: number;
-		boxDeliveryMarketplaceCoefExpr?: number;
-		boxDeliveryMarketplaceLiter?: number;
-		boxStorageBase?: number;
-		boxStorageCoefExpr?: number;
-		boxStorageLiter?: number;
-		geoName?: number;
-		warehouseName?: number;
+		boxDeliveryBase: number | null;
+		boxDeliveryCoefExpr: number | null;
+		boxDeliveryLiter: number | null;
+		boxDeliveryMarketplaceBase: number | null;
+		boxDeliveryMarketplaceCoefExpr: number | null;
+		boxDeliveryMarketplaceLiter: number | null;
+		boxStorageBase: number | null;
+		boxStorageCoefExpr: number | null;
+		boxStorageLiter: number | null;
+		geoName: string | null;
+		warehouseName: string;
 	}
 }
